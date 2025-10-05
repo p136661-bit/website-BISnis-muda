@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RJML — Bergabunglah untuk Indonesia Emas 2045 (Single File Enhanced)</title>
+  <meta name="description" content="RJML - Platform bisnis & komunitas untuk pengusaha muda Indonesia. Versi enhanced: animasi, gambar alami, 1000 kalimat & 1000 kata artikel." />
+  <style>
+    /* ---------- Styles (single-file) ---------- */
+    :root{
+      --bg:#071025; --card:#081226; --accent:#06b6d4; --accent-2:#60a5fa; --muted:#98a9bf;
+      --glass: rgba(255,255,255,0.03);
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, "Segoe UI", Roboto, Arial;color:#e7f6ff;background:linear-gradient(180deg,#061425 0%, #081829 60%);}
+    a{color:inherit}
+    .container{max-width:var(--maxw);margin:20px auto;padding:18px}
+    header.site-header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:12px;z-index:50;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(7,16,36,0.6), rgba(7,16,36,0.2));backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.02)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo-rect{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#04263a;font-weight:800}
+    h1.site-title{font-size:18px;margin:0}
+    .tagline{color:var(--muted);font-size:13px;margin-top:4px}
+    nav.site-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    nav.site-nav a{color:inherit;text-decoration:none;padding:8px 12px;border-radius:8px;border:1px solid transparent;font-weight:600}
+    nav.site-nav a:hover{background:var(--glass);border-color:rgba(255,255,255,0.03)}
+    .btn{background:var(--accent);color:#04263a;padding:10px 14px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+    .sound-toggle{border-radius:8px;padding:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;cursor:pointer;font-weight:600}
+    main{margin-top:20px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 40px rgba(2,6,23,0.6)}
+    .muted{color:var(--muted);font-size:14px}
+    .stats{display:flex;gap:10px;margin-top:12px}
+    .stat{background:rgba(255,255,255,0.02);padding:10px;border-radius:10px;flex:1;text-align:center}
+    #sentences{margin-top:12px;display:flex;flex-direction:column;gap:6px;max-height:520px;overflow:auto;padding-right:8px}
+    .sentence{margin:0;padding:10px;border-radius:8px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02)}
+    .section{margin-top:26px}
+    .grid{display:grid;gap:12px}
+    .columns-2{grid-template-columns:1fr 1fr}
+    .product-card{padding:16px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);background:linear-gradient(180deg, rgba(255,255,255,0.005), transparent)}
+    footer.site-footer{margin-top:28px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+    .input,textarea,select{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;width:100%;outline:none}
+    .small{font-size:13px;color:var(--muted)}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+    .fade{animation:fadeIn .55s ease both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.logo-rect{width:48px;height:48px}}
+    .section-title{font-size:18px;margin:0 0 8px}
+    .nav-floating{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:40}
+    .nav-floating button{padding:10px;border-radius:12px;border:none;background:rgba(6,182,212,0.12);color:var(--accent);font-weight:700;backdrop-filter: blur(6px)}
+    .nav-active{box-shadow:inset 0 -2px 0 var(--accent);}
+    /* IMAGE STYLES + ANIMATIONS */
+    .hero-image{width:100%;height:220px;border-radius:12px;object-fit:cover;display:block;box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .float { animation:floatY 6s ease-in-out infinite; transform-origin:center; }
+    @keyframes floatY {
+      0%{ transform: translateY(0px) }
+      50%{ transform: translateY(-10px) }
+      100%{ transform: translateY(0px) }
+    }
+    .zoom-in { animation:zoomIn .9s ease both; }
+    @keyframes zoomIn { from{transform:scale(.97);opacity:0} to{transform:scale(1);opacity:1} }
+    .underline-important { text-decoration:underline 2px var(--accent); text-decoration-thickness:2px; text-underline-offset:4px; }
+    .highlight { background: linear-gradient(90deg, rgba(6,182,212,0.08), rgba(96,165,250,0.06)); padding:2px 6px; border-radius:6px; }
+    /* responsive page-like toggles: hide sections when in 'page' view */
+    .page-hidden{display:none !important}
+    /* AI-image svg wrapper */
+    .ai-illus{width:100%;height:280px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 40px rgba(2,6,23,0.6);display:flex;align-items:center;justify-content:center}
+    .readmore { color:var(--accent); cursor:pointer; font-weight:700; text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="brand">
+        <div class="logo-rect" aria-hidden="true">RJ</div>
+        <div>
+          <h1 class="site-title">RJML — Bergabunglah untuk Indonesia Emas 2045</h1>
+          <div class="tagline">Platform bisnis & komunitas untuk pengusaha muda Indonesia</div>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#beranda" class="nav-link" data-target="beranda">Beranda</a>
+        <a href="#tentang" class="nav-link" data-target="tentang">Tentang</a>
+        <a href="#produk" class="nav-link" data-target="produk">Produk</a>
+        <a href="#kontak" class="nav-link" data-target="kontak">Kontak</a>
+        <button id="ambientToggle" class="sound-toggle" data-on="false" aria-pressed="false">Suara: OFF</button>
+        <button id="pageViewBtn" class="sound-toggle" title="Tampilkan sebagai halaman">Mode Halaman</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO / BERANDA -->
+      <section id="beranda" class="hero section" role="region" aria-label="Beranda RJML">
+        <div class="card fade" aria-hidden="false">
+          <h2 class="section-title">Visi, Misi & Aksi</h2>
+
+          <!-- suggested enthusiastic copy inline (underlined & highlighted important parts) -->
+          <p class="muted">
+            <span class="underline-important">Visi RJML</span> adalah <span class="highlight">mencetak generasi pengusaha</span> yang mandiri, kreatif, dan siap membawa Indonesia ke peta ekonomi dunia pada tahun <strong>2045</strong>.
+            Bergabunglah — <u>bersama kami kamu akan mendapatkan mentor, sumber daya, dan jaringan</u> yang nyata untuk mengakselerasi ide jadi bisnis.
+          </p>
+
+          <div class="stats" aria-hidden="true">
+            <div class="stat"><div style="font-weight:700;font-size:18px">RJML</div><div class="muted">Bisnis & Komunitas</div></div>
+            <div class="stat"><div style="font-weight:700;font-size:18px">2045</div><div class="muted">Indonesia Emas</div></div>
+          </div>
+
+          <h3 style="margin-top:12px">Kenapa ini cocok untukmu?</h3>
+          <ul class="muted">
+            <li><u>Pelatihan praktis</u> langsung dipakai untuk jualan online & branding.</li>
+            <li><u>Akses mentor</u> yang pernah scaling bisnis nyata.</li>
+            <li><u>Roadmap ekspansi</u> step-by-step ke pasar regional.</li>
+          </ul>
+
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <a href="#kontak" class="btn nav-link" data-target="kontak">Gabung Sekarang</a>
+            <button class="btn" id="downloadSummary">Unduh Ringkasan</button>
+            <button class="btn" id="show1000Words">Buka Artikel ~1000 Kata</button>
+          </div>
+
+          <p class="muted" style="margin-top:10px">Saran copy (lebih semangat) — bisa pakai ini untuk headline: <span class="highlight">"Ayo Bangun Masa Depanmu: Belajar, Bangun, dan Ekspor!"</span></p>
+        </div>
+
+        <!-- SIDEBAR: 1000 sentences -->
+        <aside class="card fade" aria-label="Ringkasan 1000 kalimat">
+          <h3 class="section-title">Ringkasan 1000 Kalimat (ekspansi)</h3>
+          <p class="muted">Kalimat dibuat lebih panjang untuk memberi konteks, energi, dan ajakan yang jelas.</p>
+          <div id="sentences" aria-live="polite"></div>
+          <div style="margin-top:8px" class="muted">Tip: gunakan tombol <span class="readmore" id="expandSentences">Perpanjang Kalimat</span> untuk membuat versi yang lebih naratif.</div>
+        </aside>
+      </section>
+
+      <!-- TENTANG -->
+      <section id="tentang" class="section card fade" role="region" aria-label="Tentang RJML">
+        <h2 class="section-title">Tentang RJML</h2>
+        <p class="muted">RJML adalah komunitas bisnis dan platform edukasi yang bertujuan membina pengusaha muda di seluruh Indonesia menuju era Indonesia Emas 2045. Kami menekankan <u>aksi nyata</u> dan <u>mentoring langsung</u>.</p>
+
+        <h3 style="margin-top:10px">Tim & Nilai</h3>
+        <ul class="muted">
+          <li>Praktisi bisnis dan mentor digital yang aktif di lapangan.</li>
+          <li>Transparansi, inklusivitas, dan keberlanjutan — <span class="underline-important">prioritas kami</span>.</li>
+          <li>Fokus pada hasil nyata: pelanggan, pemasukan, dan reputasi.</li>
+        </ul>
+
+        <h3 style="margin-top:10px">Cerita Singkat</h3>
+        <p class="muted">Dimulai dari kelompok pelatihan kecil, RJML kini merancang program yang terukur untuk membantu produk lokal naik kelas.</p>
+
+        <!-- AI-like illustration + description (rich) -->
+        <div style="margin-top:14px">
+          <div class="ai-illus" role="img" aria-label="Ilustrasi AI - alam, buku, cloud, tumbuhan">
+            <!-- SVG scenic "AI" illustration (stylized natural background) -->
+            <svg width="100%" height="100%" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="display:block">
+              <defs>
+                <linearGradient id="sky" x1="0" x2="1"><stop offset="0" stop-color="#8fe0ff"/><stop offset="1" stop-color="#bda6ff"/></linearGradient>
+                <linearGradient id="sun" x1="0" x2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffd08a"/></linearGradient>
+              </defs>
+              <rect width="1200" height="600" fill="url(#sky)"/>
+              <g transform="translate(0,60)">
+                <ellipse cx="900" cy="40" rx="120" ry="40" fill="url(#sun)" opacity="0.9"/>
+                <!-- rolling hills -->
+                <path d="M0,420 Q200,300 420,420 T 1200,420 L1200,600 L0,600 Z" fill="rgba(20,60,30,0.7)"/>
+                <path d="M0,480 Q260,360 520,480 T 1200,480 L1200,600 L0,600 Z" fill="rgba(34,110,60,0.7)"/>
+                <!-- stylized leaves -->
+                <g transform="translate(60,320) scale(0.9)">
+                  <ellipse cx="0" cy="0" rx="40" ry="18" fill="#2aa66a" transform="rotate(-18)"/>
+                  <ellipse cx="30" cy="-10" rx="28" ry="12" fill="#2ddc8b" transform="rotate(12)"/>
+                </g>
+                <!-- open book -->
+                <g transform="translate(360,260) scale(0.9)">
+                  <rect x="-120" y="-30" width="240" height="90" rx="8" fill="#fff" opacity="0.95"/>
+                  <path d="M-120,15 C-60,-8 60,-8 120,15" fill="none" stroke="#e6eef6" stroke-width="1.2"/>
+                </g>
+                <!-- cloud + nodes -->
+                <g transform="translate(760,150) scale(1.0)">
+                  <ellipse cx="0" cy="0" rx="70" ry="36" fill="#fff" opacity="0.95"/>
+                  <circle cx="-50" cy="-6" r="18" fill="#fff" opacity="0.95"/>
+                  <path d="M-10,0 L70,30" stroke="#e6eef6" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="90" cy="45" r="8" fill="#ffd08a"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div style="margin-top:10px" class="muted">
+            <strong>Keterangan visual (AI-made):</strong>
+            Ilustrasi menampilkan <u>paduan alam</u> (bukit, daun, matahari) dan simbol ilmu (buku & koneksi cloud) untuk menandakan
+            bahwa RJML menggabungkan <span class="highlight">kearifan lokal</span> dengan <span class="highlight">teknologi modern</span>.
+            <br><br>
+            Deskripsi panjang (untuk katalog / alt-text / SEO):
+            <em>"Ilustrasi lanskap lembut yang memadukan bukit hijau, daun, buku terbuka, dan awan data — mengekspresikan hubungan antara ilmu, alam, dan ekosistem digital yang mendukung pengusaha muda. Warna pastel memberikan kesan ramah dan optimis, sementara elemen buku dan cloud menunjukkan fokus pada pembelajaran serta konektivitas."</em>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- PRODUK -->
+      <section id="produk" class="section">
+        <div class="card fade">
+          <h2 class="section-title">Produk & Layanan</h2>
+          <div class="muted">Pilih paket yang cocok untuk perkembangan bisnis Anda.</div>
+
+          <div class="grid columns-2" style="margin-top:12px">
+            <div class="product-card">
+              <h3>Mentoring Intensif</h3>
+              <p class="muted">Program 12 minggu bersama mentor berpengalaman, studi kasus, dan akses ke jaringan. <span class="underline-important">Dapatkan review dan rencana tindakan</span>.</p>
+              <div style="margin-top:8px"><button class="btn product-buy" data-id="Mentoring">Beli Paket</button></div>
+            </div>
+
+            <div class="product-card">
+              <h3>Paket Marketplace</h3>
+              <p class="muted">Listing produk digital, manajemen toko online, dan integrasi pembayaran. <span class="highlight">Siap jual</span> dalam 7 hari.</p>
+              <div style="margin-top:8px"><button class="btn product-buy" data-id="Marketplace">Beli Paket</button></div>
+            </div>
+
+            <div class="product-card">
+              <h3>Pelatihan Digital</h3>
+              <p class="muted">Kelas pemasaran digital, SEO, dan pembuatan konten — <u>praktik langsung</u> tiap modul.</p>
+              <div style="margin-top:8px"><button class="btn product-buy" data-id="Pelatihan">Beli Paket</button></div>
+            </div>
+
+            <div class="product-card">
+              <h3>Startup Booster</h3>
+              <p class="muted">Akselerator ide & dukungan legal sederhana untuk validasi produk. <span class="underline-important">Pitch deck & testing</span> termasuk.</p>
+              <div style="margin-top:8px"><button class="btn product-buy" data-id="Booster">Beli Paket</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KONTAK -->
+      <section id="kontak" class="section card fade" role="region" aria-label="Kontak RJML">
+        <h2 class="section-title">Kontak & Pendaftaran</h2>
+        <p class="muted">Isi form berikut untuk bergabung, bertanya kemitraan, atau meminta demo.</p>
+
+        <form id="contactForm" class="grid" style="grid-template-columns:1fr;gap:12px;margin-top:12px" aria-label="Form kontak">
+          <div>
+            <label class="small">Nama</label>
+            <input class="input" name="name" placeholder="Nama lengkap" required />
+          </div>
+          <div>
+            <label class="small">Email</label>
+            <input class="input" name="email" type="email" placeholder="nama@domain.com" required />
+          </div>
+          <div>
+            <label class="small">Pesan / Keterangan</label>
+            <textarea class="input" name="message" rows="6" placeholder="Ceritakan kebutuhan atau pertanyaan Anda" required></textarea>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button type="submit" class="btn">Kirim</button>
+            <button type="button" class="sound-toggle" id="mutePreview">Pratinjau Suara</button>
+            <div style="flex:1"></div>
+          </div>
+        </form>
+
+        <h3 style="margin-top:12px">Alamat</h3>
+        <p class="muted">RJML — Virtual Office, Indonesia (alamat fisik akan tersedia untuk mitra resmi).</p>
+
+      </section>
+
+      <!-- 1000 words article section (hidden by default until user presses) -->
+      <section id="article1000" class="section card fade page-hidden" role="article" aria-label="Artikel 1000 kata">
+        <h2 class="section-title">Artikel Panjang: Menuju Indonesia Emas — 1000 Kata</h2>
+        <div id="longArticle" class="muted" style="line-height:1.7"></div>
+        <div style="margin-top:10px" class="muted">Gunakan tombol di atas untuk menyembunyikan artikel bila ingin fokus ke bagian lain.</div>
+      </section>
+
+      <footer class="site-footer">
+        <div>© <span id="yr">2025</span> RJML — Semua hak dilindungi.</div>
+        <div class="muted">Dibuat untuk mendukung Indonesia Emas 2045</div>
+      </footer>
+    </main>
+
+    <!-- floating quick nav -->
+    <div class="nav-floating" aria-hidden="false">
+      <button class="nav-quick" data-target="beranda">Beranda</button>
+      <button class="nav-quick" data-target="tentang">Tentang</button>
+      <button class="nav-quick" data-target="produk">Produk</button>
+      <button class="nav-quick" data-target="kontak">Kontak</button>
+    </div>
+  </div>
+
+  <!-- ========== Inlined JS (generator, audio, interactions, long text) ========== -->
+  <script>
+    (function(){
+      /* UTIL */
+      const pick = a => a[Math.floor(Math.random()*a.length)];
+      const qs = s => document.querySelector(s);
+      const qsa = s => Array.from(document.querySelectorAll(s));
+
+      /* dynamic year */
+      qs('#yr').textContent = new Date().getFullYear();
+
+      /* SENTENCE GENERATOR (extended, more narrative) */
+      const verbs = ['mendorong','mengembangkan','mempercepat','menghubungkan','membuka','meningkatkan','memfasilitasi','menginspirasi','menyediakan','memperkuat'];
+      const nouns = ['akses pasar','pelatihan digital','mentoring intensif','jejak digital','inovasi produk','kolaborasi industri','sumber daya pendanaan','komunitas lokal','network profesional','platform e-commerce'];
+      const outcomes = ['untuk pertumbuhan bisnis','menuju ekspor','agar usaha lebih berkelanjutan','sebagai modal sosial','dengan teknologi mutakhir','untuk mencetak pengusaha baru','dengan strategi pemasaran modern','untuk membersihkan birokrasi','dengan pendekatan inklusif','menuju kemandirian ekonomi'];
+      function makeLongSentence(i){
+        // produce slightly longer, more narrative sentence
+        const starts = [
+          'Di RJML, kami percaya bahwa',
+          'Sebagai komunitas yang bertumbuh, RJML terus',
+          'Dengan fokus pada praktik nyata, kami',
+          'Program kami dirancang untuk',
+          'Melalui mentoring berkelanjutan, anggota dapat'
+        ];
+        const core = pick(starts) + ' ' + pick(verbs) + ' ' + pick(nouns) + ' ' + pick(outcomes) + ', sehingga setiap usaha mendapatkan pijakan yang jelas.';
+        // add optional clause
+        const extra = (Math.random() < 0.45) ? ' Hal ini didukung oleh modul, studi kasus lokal, dan praktik langsung.' : '';
+        // occasionally include index tag
+        const tag = (Math.random() < 0.07) ? ` — (RJML-${i})` : '';
+        return core + extra + tag;
+      }
+      function generateSentences(count){
+        const base = [
+          'RJML mengundang Anda untuk ikut serta dalam perjalanan menuju Indonesia Emas 2045.',
+          'Bergabung dengan RJML berarti berkolaborasi dengan pengusaha visioner dari seluruh nusantara.',
+          'Kami menyediakan pelatihan praktik yang langsung bisa diterapkan pada usaha Anda.',
+        ];
+        const out = [];
+        out.push(...base);
+        for(let i=out.length+1;i<=count;i++){
+          out.push(makeLongSentence(i));
+        }
+        return out;
+      }
+
+      // render progressively
+      const container = qs('#sentences');
+      let sentences = [];
+      if(container){
+        sentences = generateSentences(1000);
+        sentences.forEach((txt, idx) => {
+          const p = document.createElement('p');
+          p.className = 'sentence fade';
+          p.textContent = txt;
+          // progressive append so browser stays responsive
+          setTimeout(()=> container.appendChild(p), idx * 4);
+        });
+      }
+
+      // expand sentences to more narrative when requested
+      qs('#expandSentences').addEventListener('click', () => {
+        clickBeep();
+        // replace a subset with a longer paragraph narrative
+        const narr = [
+          "RJML bukan sekadar program — kami adalah gerakan. Di sini, setiap peserta belajar dengan praktek, bukan hanya teori. Melalui kelas, mentoring, dan akses pasar, ide berubah jadi produk yang laku.",
+          "Komunitas memberikan feedback nyata, sementara mentor membantu mempercepat keputusan strategis. Fokus kami adalah pada hasil: pelanggan pertama, pendapatan stabil, dan kemampuan lanjut ekspor."
+        ];
+        // prepend narrator paragraphs
+        const node = container;
+        const el = document.createElement('p');
+        el.className = 'sentence fade';
+        el.textContent = narr.join(' ');
+        node.insertBefore(el, node.firstChild);
+      });
+
+      /* LONG ARTICLE ~1000 words (generate algorithmically ~1000 words) */
+      function generateLongArticle(){
+        // create ~1000 words by combining paragraphs
+        const paragraphs = [];
+        const opening = "Menuju Indonesia Emas 2045 adalah misi besar yang membutuhkan tindakan nyata dari generasi saat ini. RJML hadir untuk menjadi salah satu pilar yang menyiapkan kemampuan wirausaha, pengelolaan produk digital, dan jaringan pemasaran yang kuat. Artikel ini merangkum pendekatan RJML dan langkah praktis yang bisa diambil oleh pengusaha muda untuk maju.";
+        paragraphs.push(opening);
+        const themes = [
+          "Pendidikan praktis dan pembelajaran berbasis proyek adalah kunci. Belajar sambil melakukan mempercepat kurva pembelajaran, mengurangi risiko kegagalan di pasar nyata.",
+          "Mentoring adalah akselerator. Mentor membantu memotong waktu eksperimen, memberikan insight pasar, dan menghubungkan ke peluang nyata.",
+          "Akses modal dan sumber daya membantu melangkah dari prototype ke produksi. RJML membantu anggota menemukan jalur pendanaan mikro dan mitra bisnis.",
+          "Komunitas lokal membentuk ekosistem. Kolaborasi antaranggota menghasilkan sinergi: produksi bersama, pemasaran kolektif, dan saling merujuk pelanggan.",
+          "Teknologi dan pemasaran digital adalah alat utama untuk menjangkau pasar lebih luas dengan efisien. Fokus pada konten berkualitas dan strategi SEO sederhana dapat membuka pasar regional."
+        ];
+        // repeat and expand to reach ~1000 words
+        let text = paragraphs.join("\\n\\n");
+        // keep adding theme paragraphs with expansions
+        for(let i=0;i<12;i++){
+          const t = pick(themes);
+          // expand with examples
+          const ex = " Contoh nyata: seorang pembuat kerajinan lokal yang memanfaatkan marketplace dan bimbingan marketing berhasil menggandakan penjualan dalam 3 bulan setelah perbaikan foto produk, deskripsi, dan strategi harga.";
+          text += "\\n\\n" + t + ex;
+        }
+        // closing paragraph
+        const closing = "Kesimpulannya, Indonesia Emas 2045 adalah target yang bisa dicapai bila setiap bagian masyarakat bergerak: edukasi, dukungan finansial, teknologi, dan semangat kolaborasi. RJML mengundang Anda untuk ambil bagian — mulai dari langkah kecil hari ini yang menjadi lompatan besar esok.";
+        text += "\\n\\n" + closing;
+        return text;
+      }
+      const longArticleNode = qs('#longArticle');
+      const articleBtn = qs('#show1000Words');
+      const articleSection = qs('#article1000');
+      if(articleBtn){
+        articleBtn.addEventListener('click', () => {
+          clickBeep();
+          // toggle visibility
+          if(articleSection.classList.contains('page-hidden')){
+            articleSection.classList.remove('page-hidden');
+            articleSection.scrollIntoView({behavior:'smooth'});
+            // fill content if empty
+            if(!longArticleNode.textContent.trim()){
+              longArticleNode.textContent = generateLongArticle();
+            }
+          } else {
+            articleSection.classList.add('page-hidden');
+          }
+        });
+      }
+
+      /* WEB AUDIO (ambient + click) */
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      let ctx, masterGain, ambientGain, ambientOsc, lfo;
+      function initAudio(){
+        if(ctx) return;
+        try { ctx = new AudioCtx(); } catch(e){ console.warn('Audio not available',e); return; }
+        masterGain = ctx.createGain(); masterGain.gain.value = 0.06;
+        ambientGain = ctx.createGain(); ambientGain.gain.value = 0.0;
+        ambientOsc = ctx.createOscillator(); ambientOsc.type = 'sine'; ambientOsc.frequency.value = 220;
+        lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 0.05;
+        const lfoGain = ctx.createGain(); lfoGain.gain.value = 0.18;
+        lfo.connect(lfoGain); lfoGain.connect(ambientGain.gain);
+        ambientOsc.connect(ambientGain); ambientGain.connect(masterGain);
+        const lp = ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value = 1200;
+        masterGain.connect(lp); lp.connect(ctx.destination);
+        ambientOsc.start(); lfo.start();
+      }
+      function toggleAmbient(on){
+        if(!ctx && on) initAudio();
+        if(!ctx) return;
+        if(on){
+          ambientGain.gain.cancelScheduledValues(ctx.currentTime);
+          ambientGain.gain.linearRampToValueAtTime(0.18, ctx.currentTime + 1.2);
+          masterGain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 1.2);
+        } else {
+          ambientGain.gain.linearRampToValueAtTime(0.0, ctx.currentTime + 0.7);
+          masterGain.gain.linearRampToValueAtTime(0.0, ctx.currentTime + 0.7);
+        }
+      }
+      function clickBeep(){
+        if(!ctx) initAudio();
+        if(!ctx) return;
+        const o = ctx.createOscillator(); o.type='square'; o.frequency.value=880;
+        const g = ctx.createGain(); g.gain.value = 0.0001;
+        o.connect(g); g.connect(ctx.destination);
+        const now = ctx.currentTime;
+        g.gain.exponentialRampToValueAtTime(0.04, now + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+        o.start(); o.stop(now + 0.14);
+      }
+
+      // Ambient button
+      const ambBtn = qs('#ambientToggle');
+      if(ambBtn){
+        ambBtn.addEventListener('click', () => {
+          const on = ambBtn.getAttribute('data-on') !== 'true';
+          if(on && ctx && ctx.state === 'suspended') ctx.resume();
+          toggleAmbient(on);
+          ambBtn.setAttribute('data-on', on ? 'true' : 'false');
+          ambBtn.textContent = on ? 'Suara: ON' : 'Suara: OFF';
+          ambBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          clickBeep();
+        });
+      }
+
+      // mute preview near contact
+      const mbtn = qs('#mutePreview');
+      if(mbtn) mbtn.addEventListener('click', ()=> { clickBeep(); alert('Pratinjau klik suara diputar. Untuk audio ambient, gunakan tombol Suara: ON di header.'); });
+
+      // product buy
+      qsa('.product-buy').forEach(b => b.addEventListener('click', (e) => { clickBeep(); alert('Paket: ' + b.dataset.id + ' — metode pembayaran akan hadir di versi berikutnya.'); }));
+
+      // contact form (fake submit)
+      const form = qs('#contactForm');
+      if(form){
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = form.name.value.trim(), email = form.email.value.trim(), msg = form.message.value.trim();
+          if(!name || !email || !msg){ alert('Mohon isi semua field.'); return; }
+          clickBeep();
+          const btn = form.querySelector('button[type=submit]');
+          btn.disabled = true; btn.textContent = 'Mengirim...';
+          setTimeout(()=> {
+            alert('Terima kasih! Kami akan menghubungi Anda segera.');
+            form.reset(); btn.disabled=false; btn.textContent='Kirim';
+          }, 900);
+        });
+      }
+
+      // download summary (first 200)
+      const dlBtn = qs('#downloadSummary');
+      if(dlBtn){
+        dlBtn.addEventListener('click', () => {
+          clickBeep();
+          const text = sentences.slice(0,200).join('\\n');
+          const blob = new Blob([text], {type:'text/plain'});
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a'); a.href=url; a.download='RJML-ringkasan-200-kalimat.txt';
+          document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        });
+      }
+
+      // smooth scroll for nav & floating nav
+      qsa('.nav-link, .nav-quick').forEach(el => {
+        el.addEventListener('click', (e) => {
+          const t = el.dataset.target || el.getAttribute('href').replace('#','');
+          const node = document.getElementById(t);
+          if(node){ e.preventDefault(); node.scrollIntoView({behavior:'smooth', block:'start'}); clickBeep(); }
+        });
+      });
+
+      // Page-view mode: hide sections except current
+      const pageBtn = qs('#pageViewBtn');
+      let pageMode = false;
+      pageBtn.addEventListener('click', () => {
+        pageMode = !pageMode;
+        pageBtn.textContent = pageMode ? 'Mode Scroll' : 'Mode Halaman';
+        clickBeep();
+        if(pageMode){
+          // hide all except beranda by default
+          ['beranda','tentang','produk','kontak','article1000'].forEach(id => {
+            const node = document.getElementById(id);
+            if(node && id !== 'beranda') node.classList.add('page-hidden');
+          });
+          // make nav links show as page toggles
+          qsa('.nav-link').forEach(a => a.addEventListener('click', pageViewHandler));
+        } else {
+          // show all
+          ['beranda','tentang','produk','kontak','article1000'].forEach(id => {
+            const node = document.getElementById(id);
+            if(node) node.classList.remove('page-hidden');
+          });
+          qsa('.nav-link').forEach(a => a.removeEventListener('click', pageViewHandler));
+        }
+      });
+      function pageViewHandler(e){
+        e.preventDefault();
+        const t = this.dataset.target;
+        ['beranda','tentang','produk','kontak','article1000'].forEach(id => {
+          const n = document.getElementById(id);
+          if(n) n.classList.toggle('page-hidden', id !== t);
+        });
+        clickBeep();
+      }
+
+      // nav active highlight
+      const navLinks = qsa('.nav-link');
+      const sections = ['beranda','tentang','produk','kontak','article1000'].map(id=> document.getElementById(id));
+      function setActive(){
+        const offset = window.scrollY + 120;
+        let cur = 'beranda';
+        for(const s of sections){
+          if(s && s.offsetTop <= offset) cur = s.id;
+        }
+        navLinks.forEach(a => a.classList.toggle('nav-active', a.dataset.target === cur));
+      }
+      setActive(); window.addEventListener('scroll', setActive);
+
+    })();
+  </script>
+</body>
+</html>
